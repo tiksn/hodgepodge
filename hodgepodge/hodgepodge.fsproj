@@ -15,7 +15,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Prime" Version="11.5.5" />
+        <PackageReference Include="Prime" Version="11.6.0" />
         <PackageReference Include="System.Management" Version="10.0.14" />
     </ItemGroup>
 
