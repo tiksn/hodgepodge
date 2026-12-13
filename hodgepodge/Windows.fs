@@ -39,9 +39,11 @@ let listProcess () : ProcessInfo list =
     processSearchResult
     |> Seq.cast<ManagementObject>
     |> Seq.map (fun managementObject ->
-        { ProcessId = getManagementObjectPropertyRequiredValue<uint> managementObject "ProcessId"
-          ParentProcessId = getManagementObjectPropertyValue<uint> managementObject "ParentProcessId"
-          Path = getManagementObjectPropertyOptionalValue<string> managementObject "ExecutablePath" })
+        {
+            ProcessId = getManagementObjectPropertyRequiredValue<uint> managementObject "ProcessId"
+            ParentProcessId = getManagementObjectPropertyValue<uint> managementObject "ParentProcessId"
+            Path = getManagementObjectPropertyOptionalValue<string> managementObject "ExecutablePath"
+        })
     |> Seq.toList
 
 let listServices () : ServiceInfo list =
@@ -51,9 +53,11 @@ let listServices () : ServiceInfo list =
     serviceSearchResult
     |> Seq.cast<ManagementObject>
     |> Seq.map (fun managementObject ->
-        { ProcessId = getManagementObjectPropertyValue<uint> managementObject "ProcessId"
-          Path = getManagementObjectPropertyOptionalValue<string> managementObject "PathName"
-          State = getManagementObjectPropertyOptionalValue<string> managementObject "State" })
+        {
+            ProcessId = getManagementObjectPropertyValue<uint> managementObject "ProcessId"
+            Path = getManagementObjectPropertyOptionalValue<string> managementObject "PathName"
+            State = getManagementObjectPropertyOptionalValue<string> managementObject "State"
+        })
     |> Seq.toList
 
 let getInstalledProgramForSubKey (key: RegistryKey) (subKeyName: string) : InstalledProgramInfo option =
@@ -78,9 +82,11 @@ let getInstalledProgramForSubKey (key: RegistryKey) (subKeyName: string) : Insta
     | None, None -> None
     | _, _ ->
         Some
-            { Name = displayName
-              Path = installLocation
-              Version = (versionOptionalStringToEither displayVersion) }
+            {
+                Name = displayName
+                Path = installLocation
+                Version = (versionOptionalStringToEither displayVersion)
+            }
 
 let listInstalledProgramsForKey
     (hive: RegistryHive)

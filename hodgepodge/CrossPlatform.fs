@@ -30,19 +30,24 @@ let findProcessClusters (list: ProcessInfo list) : Either<ProcessInfo, ProcessTr
     let rec addToCluster (item: ProcessInfo) (cluster: ProcessTreeInfo) : ProcessTreeInfo option =
         if shouldBeClusterParent item cluster then
             Some
-                { ProcessId = item.ProcessId
-                  ParentProcessId = item.ParentProcessId
-                  Path = item.Path
-                  Children = [ cluster ] }
+                {
+                    ProcessId = item.ProcessId
+                    ParentProcessId = item.ParentProcessId
+                    Path = item.Path
+                    Children = [ cluster ]
+                }
         elif shouldBeClusterChild item cluster then
             Some
                 { cluster with
                     Children =
-                        ({ ProcessId = item.ProcessId
-                           ParentProcessId = item.ParentProcessId
-                           Path = item.Path
-                           Children = [] }
-                         :: cluster.Children) }
+                        ({
+                            ProcessId = item.ProcessId
+                            ParentProcessId = item.ParentProcessId
+                            Path = item.Path
+                            Children = []
+                         }
+                         :: cluster.Children)
+                }
         else
             match cluster.Children with
             | [] -> None
@@ -55,29 +60,35 @@ let findProcessClusters (list: ProcessInfo list) : Either<ProcessInfo, ProcessTr
                         match newChild with
                         | Some c ->
                             { cluster with
-                                Children = (c :: cluster.Children) }
+                                Children = (c :: cluster.Children)
+                            }
                         | None -> x)
 
                  if cluster.Children <> changedChildren then
                      Some
                          { cluster with
-                             Children = changedChildren }
+                             Children = changedChildren
+                         }
                  else
                      None)
 
     let mapProcessInfoToCluster (pi: ProcessInfo) : ProcessTreeInfo =
-        { ProcessId = pi.ProcessId
-          ParentProcessId = pi.ParentProcessId
-          Path = pi.Path
-          Children = [] }
+        {
+            ProcessId = pi.ProcessId
+            ParentProcessId = pi.ParentProcessId
+            Path = pi.Path
+            Children = []
+        }
 
     let mapClusterToEither (cluster: ProcessTreeInfo) : Either<ProcessInfo, ProcessTreeInfo> =
         match cluster.Children with
         | [] ->
             Left
-                { ProcessId = cluster.ProcessId
-                  ParentProcessId = cluster.ParentProcessId
-                  Path = cluster.Path }
+                {
+                    ProcessId = cluster.ProcessId
+                    ParentProcessId = cluster.ParentProcessId
+                    Path = cluster.Path
+                }
         | _ -> Right cluster
 
     let rec clusterHelper
